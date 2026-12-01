@@ -1,6 +1,82 @@
 \section{Week 11 - 23/11}
 On tuesday I finished a first draft of the writeup, which I think is already quite good. For now I'll proceed to superconductivity. 
 \subsection{Superconducting sample}
-For a superconducting sample we have the Hamiltonian
+For the superconducting case we use a sample Hamiltonian $\hat{H}_s$ of the typical Bogoliubov-de Gennes (BdG) form, given by
 
     
+\begin{equation}
+    \hat{H}_s = \sum_\vec{k}\hat{\vec{\Psi}}^\dagger_\vec{k}   \overbrace{\begin{pmatrix}
+        \xi^s_\vec{k} & \Delta \\
+        \Delta^* & -\xi^s_\vec{k}
+    \end{pmatrix}}^{\equiv \vec{H}^s_{\vec{k}}}\hat{\vec{\Psi}}_\vec{k},
+\end{equation}
+where $\hat{\vec{\Psi}}_\vec{k} \equiv (\hat{d}_{\vec{k}\uparrow},\hat{d}^\dagger_{-\vec{k}\downarrow})^\mathrm{T}$ is referred to as the Nambu spinor. The above Hamiltonian may be diagonalized with a Bogoliubov transform to yield a quasiparticle picture of superconductivity, for which the quasiparticles are superpositions of holes and particles. However, we will keep the above notation explicit, as the current is defined in terms of $\hat{d}^\dagger$. 
+
+The coupling to the STM tip remains the same, although now we have a continuum of sample states, and we include spin explicitly. The total Hamiltonian is 
+\begin{equation}
+    \hat{H} = \hat{H}_s + \sum_{\vec{k},\sigma}\xi^s_\vec{k}\hat{c}^\dagger_{\vec{k}\sigma}\hat{c}_{\vec{k}\sigma}+\sum_{\vec{k},\vec{q},\sigma}\left(M_{\vec{k}\vec{q}}\hat{d}^\dagger_{\vec{k}\sigma}\hat{c}_{\vec{q}\sigma}+M_{\vec{k}\vec{q}}^*\hat{c}^\dagger_{\vec{q}\sigma}\hat{d}_{\vec{k}\sigma}\right),
+\end{equation}
+where $M_{\vec{k},\vec{q}}$ denotes the coupling. Denoting the tip Nambu spinors as $\Phi_\vec{k} \equiv (\hat{c}_{\vec{k}\uparrow},\hat{c}^\dagger_{-\vec{k}\downarrow})^\mathrm{T}$ we may write this as
+\begin{align}
+    \hat{H} &= \sum_\vec{k}\hat{\vec{\Psi}}^\dagger_\vec{k}   \begin{pmatrix}
+        \xi^s_\vec{k} & \Delta \\
+        \Delta^* & -\xi^s_\vec{k}
+    \end{pmatrix}\hat{\vec{\Psi}}_\vec{k} + \sum_\vec{k}\hat{\vec{\Phi}}^\dagger_\vec{k}\overbrace{\begin{pmatrix}
+        \xi^t_\vec{k} & 0 \\
+        0 & -\xi^t_\vec{k}
+    \end{pmatrix}}^{\equiv \vec{H}^t_\vec{k}}\hat{\vec{\Phi}}_\vec{k}\nonumber\\
+    &+\sum_{\vec{k},\vec{q}}\hat{\vec{\Psi}}^\dagger_\vec{k}\underbrace{\begin{pmatrix}
+        M_{\vec{kq}} & 0 \\
+        0 & -M^*_{-\vec{k}-\vec{q}}
+    \end{pmatrix}}_{\equiv\vec{M}_{\vec{kq}}}\hat{\vec{\Phi}}_\vec{q}+\sum_{\vec{k},\vec{q}}\hat{\vec{\Phi}}^\dagger_\vec{q}\begin{pmatrix}
+        M^*_{\vec{kq}} & 0 \\
+        0 & -M_{-\vec{k}-\vec{q}}
+    \end{pmatrix}\hat{\vec{\Psi}}_\vec{k}.
+\end{align}
+I think that its reasonable to assume that the coupling only depends on the absolute value of the difference in the momenta, so that $M_{-\vec{k}-\vec{q}}=M_\vec{kq}$. 
+
+The Heisenberg EOM for the Nambu spinors gives the equations
+\begin{gather}
+    i\hbar\frac{\partial\hat{\vec{\Psi}}_\vec{k}}{\partial t} = \vec{H}^s_{\vec{k}}\hat{\vec{\Psi}}_\vec{k} + \sum_\vec{q}\vec{M}_\vec{kq}\hat{\vec{\Phi}}_\vec{q},\\
+    i\hbar\frac{\partial\hat{\vec{\Phi}}_\vec{q}}{\partial t} = \vec{H}^t_\vec{q}\hat{\vec{\Phi}}_\vec{q} + \sum_\vec{k}\vec{M}^\dagger_{\vec{kq}}\hat{\vec{\Psi}}_\vec{k},
+\end{gather}
+which are solved by
+\begin{gather}
+    \hat{\vec{\Psi}}_\vec{k}(t) = \hat{\vec{\Psi}}_{\vec{k},0}(t) + \frac{1}{\hbar}\sum_\vec{q}\int dt' \vec{G}^{s(+)}_{\vec{k},0}(t-t')\vec{M}_\vec{kq}\hat{\vec{\Phi}}_\vec{q}(t'),\\
+    \hat{\vec{\Phi}}_\vec{q}(t) = \hat{\vec{\Phi}}_{\vec{q},0}(t) + \frac{1}{\hbar}\sum_\vec{k}\int dt' \vec{G}^{t(+)}_{\vec{q},0}(t-t')\vec{M}^\dagger_\vec{kq}\hat{\vec{\Psi}}_\vec{k}(t'),
+\end{gather}
+where the homogeneous solutions have the form $\hat{\vec{\Psi}}_{\vec{k},0}(t) = \hat{\vec{\Psi}}_{\vec{k}}(0)e^{-\frac{i}{\hbar}\vec{H}^s_\vec{k} t}$, and we've defined the free retarded Green's functions given by
+\begin{gather}
+    \vec{G}^{s(+)}_{\vec{k},0}(t-t') = \int \frac{d(\hbar\omega)}{2\pi} \frac{1}{(\hbar\omega+i\eta)^2-(\xi^s_\vec{k})^2-|\Delta|^2}
+    \begin{pmatrix}
+        \hbar\omega + \xi^s_\vec{k} +i\eta& \Delta\\
+        \Delta^* & \hbar\omega-\xi^s_\vec{k} +i\eta
+    \end{pmatrix}e^{-i\omega(t-t')},\\
+    \vec{G}^{t(+)}_{\vec{q},0}(t-t') = \int\frac{d(\hbar\omega)}{2\pi}\begin{pmatrix}
+        \frac{1}{\hbar\omega - \xi^t_\vec{q}+i\eta} & 0 \\
+        0 & \frac{1}{\hbar\omega+\xi^t_\vec{q}+i\eta}
+    \end{pmatrix}e^{-i\omega(t-t')},
+\end{gather}
+where the placement of $i\eta$ ensures the retarded Green's function only has poles in the negative complex plane. Fourier transforming yields
+\begin{gather}
+    \hat{\vec{\Psi}}_\vec{k}(\omega) = \hat{\vec{\Psi}}_{\vec{k},0}(\omega) + \frac{1}{\hbar}\sum_\vec{q} \vec{G}^{s(+)}_{\vec{k,0}}(\omega)\vec{M}_\vec{kq}\hat{\vec{\Phi}}_\vec{q}(\omega),\\
+    \hat{\vec{\Phi}}_\vec{q}(\omega) = \hat{\vec{\Psi}}_{\vec{q},0}(\omega) + \frac{1}{\hbar}\sum_\vec{k}\vec{G}^{t(+)}_{\vec{q},0}(\omega)\vec{M}^\dagger_\vec{kq}\hat{\vec{\Psi}}_\vec{k}(\omega).
+\end{gather}
+
+We may solve the equation for $\hat{\vec{\Psi}}_\vec{k}$ self-consistently to yield
+\begin{equation}
+    \hat{\vec{\Psi}}_\vec{k}(\omega) = \frac{1}{\hbar}\sum_{\vec{q}\vec{q'}}\vec{G}^{s(+)}_{\vec{kq}}(\omega)\vec{M}_{\vec{qq'}}\hat{\vec{\Phi}}_{\vec{q'},0}(\omega),
+\end{equation}
+where the total sample Green's function is given by inverting
+\begin{equation}
+    (\vec{G}^{s(+)}(\omega))_\vec{kq}^{-1} = (\vec{G}^{s(+)}_{\vec{k},0}(\omega))^{-1}\delta_\vec{kq} - \vec{\Sigma}^{s(+)}_\vec{kq}(\omega),
+\end{equation}
+with 
+\begin{equation}
+    \vec{\Sigma}_\vec{kq}^{s(+)}(\omega) = \frac{1}{\hbar^2}\sum_\vec{l}\vec{M}_\vec{kl}\vec{G}^{t(+)}_{\vec{l},0}(\omega)\vec{M}^\dagger_\vec{ql},
+\end{equation}
+
+
+
+
+
