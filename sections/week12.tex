@@ -1,0 +1,28 @@
+\section{Week 11 - 30/11}
+\subsection{Coupled continua}
+For two coupled continua we have to deal with the momentum dependence of the coupling. We have the Hamiltonian
+\begin{equation}
+    \hat{H} = \sum_\vec{k} \xi^s_\vec{k} \hat{\psi}^\dagger_\vec{k}\hat{\psi}_\vec{k} + \sum_\vec{k} \xi^t_\vec{k} \hat{\phi}^\dagger_\vec{k}\hat{\phi}_\vec{k} + \sum_{\vec{k},\vec{q}} \left[T_{\vec{kq}}\hat{\psi}^\dagger_\vec{k}\hat{\phi}_\vec{q}+(T_\vec{kq})^*\hat{\phi}^\dagger_\vec{q}\hat{\psi}_\vec{k}\right],
+\end{equation}
+where $\hat{\psi}_\vec{k}$ and $\hat{\phi}_\vec{k}$ are the annihilation operators for the sample and the tip, $\xi^s_\vec{k}$ and $\xi^t_\vec{k}$ are their respective dispersions, and the coupling $T_\vec{kq}\propto1/V$ where $V$ is the system volume. The coupling with the tip is of course localized, the presence of the tip is only felt in a range small range around the location of the tip. Fourier transforming the sample momentum we find the coupling term
+\begin{equation}
+    \hat{H} = ... + \sum_\vec{q}\int d\vec{x}\, T_\vec{q}(\vec{x}) \hat{\psi}^\dagger(\vec{x})\hat{\phi}_\vec{q}+ \text{H.c.},
+\end{equation}
+where we've defined the sample field operators $\hat{\psi}^\dagger(\vec{x}) = \frac{1}{\sqrt{V}}\sum_\vec{k}e^{i\vec{k}\cdot\vec{x}}\hat{\psi}_\vec{k}$, and $T_\vec{q}(\vec{x}) = \frac{1}{\sqrt{V}}\sum_\vec{k} e^{-i\vec{k}\cdot\vec{x}}T_{\vec{kq}}$ is some thin Gaussian envelope centered around the tip position $\vec{R}$. In the appropriate limit this becomes a delta peak $T_\vec{q}(\vec{x}) = T_\vec{q}\delta(\vec{x}-\vec{R})$, so that the interaction is localized at the tip position, i.e. 
+\begin{equation}
+    \hat{H} = ... + \sum_\vec{q} T_\vec{q}\hat{\psi}^\dagger(\vec{R})\hat{\phi}_\vec{q} + \text{H.c.}.
+\end{equation}
+The momentum space representation of the Gaussian envelope is given by $T_\vec{kq} = \frac{1}{\sqrt{V}}T_\vec{q}e^{i\vec{k}\cdot\vec{R}}$, from which we note that $T_\vec{q}\propto 1/\sqrt{V}$. We find for the current
+\begin{align}
+    \langle\hat{I}\rangle &= \frac{2e}{\hbar}\img{\sum_\vec{q}T_\vec{q}\langle\hat{\psi}^\dagger(\vec{R})\hat{\phi}_\vec{q}\rangle},\nonumber\\
+    &= -\frac{2ie}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2\int\frac{d\omega}{2\pi}\left[\img{G^{s(-)}(\vec{R},\vec{R};\omega)}G^{t<}_{\vec{q},0}(\omega)\right.\nonumber\\
+    &\qquad\qquad\qquad\qquad\left. +\img{G^{t(+)}_{\vec{q},0}(\omega)}G^{s<}(\vec{R},\vec{R};\omega)\right].
+\end{align}
+Using fluctuation-dissipation we write this as
+\begin{equation}
+    \langle\hat{I}\rangle = -\frac{2ie}{\hbar}\sum_\vec{q}|T_\vec{q}|^2\int\frac{d\omega}{2\pi}\img{G^{t(-)}_{\vec{q},0}(\omega)}\left[2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}-G^{s<}(\vec{R},\vec{R};\omega)\right].
+\end{equation}
+As the interaction term in the Hamiltonian is local, the selfenergy of the system also entirely local. We find
+\begin{equation}
+    
+\end{equation}
