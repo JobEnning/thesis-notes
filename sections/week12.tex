@@ -1,4 +1,4 @@
-\section{Week 11 - 30/11}
+\section{Week 12 - 30/11}
 \subsection{Coupled continua}
 For two coupled continua we have to deal with the momentum dependence of the coupling. We have the Hamiltonian
 \begin{equation}
@@ -12,17 +12,79 @@ where we've defined the sample field operators $\hat{\psi}^\dagger(\vec{x}) = \f
 \begin{equation}
     \hat{H} = ... + \sum_\vec{q} T_\vec{q}\hat{\psi}^\dagger(\vec{R})\hat{\phi}_\vec{q} + \text{H.c.}.
 \end{equation}
-The momentum space representation of the Gaussian envelope is given by $T_\vec{kq} = \frac{1}{\sqrt{V}}T_\vec{q}e^{i\vec{k}\cdot\vec{R}}$, from which we note that $T_\vec{q}\propto 1/\sqrt{V}$. We find for the current
+The momentum space representation of the Gaussian envelope is given by $T_\vec{kq} = \frac{1}{\sqrt{V}}T_\vec{q}e^{i\vec{k}\cdot\vec{R}}$, from which we note that $T_\vec{q}\propto 1/\sqrt{V}$. As the interaction term in the Hamiltonian is local, so is the selfenergy. We find
+\begin{align}
+    \Sigma^{s(\pm)}(\vec{x}, \vec{x'};\omega) &= \frac{1}{\hbar^2}\sum_\vec{q}T_\vec{q}(\vec{x})G^{t(\pm)}_{\vec{q},0}(\omega)(T_\vec{q}(\vec{x'}))^*,\nonumber\\
+    &=\frac{1}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2G^{t(\pm)}_{\vec{q},0}(\omega)\delta(\vec{x}-\vec{R})\delta(\vec{x'}-\vec{R}),\nonumber\\
+    &\equiv \Sigma^{s(\pm)}(\omega)\delta(\vec{x}-\vec{R})\delta(\vec{x'}-\vec{R}),
+\end{align}
+where we've introduced the diagonal component of the selfenergy $\Sigma^{s(\pm)}(\omega)$, which in the wide-band limit is entirely imaginary. 
+We note the fact that this problem is equivalent to that of a localized impurity perturbing a continuum metal.
+
+We find for the current (which follows from solving the Heisenberg EOM for the system operators)
 \begin{align}
     \langle\hat{I}\rangle &= \frac{2e}{\hbar}\img{\sum_\vec{q}T_\vec{q}\langle\hat{\psi}^\dagger(\vec{R})\hat{\phi}_\vec{q}\rangle},\nonumber\\
     &= -\frac{2ie}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2\int\frac{d\omega}{2\pi}\left[\img{G^{s(-)}(\vec{R},\vec{R};\omega)}G^{t<}_{\vec{q},0}(\omega)\right.\nonumber\\
     &\qquad\qquad\qquad\qquad\left. +\img{G^{t(+)}_{\vec{q},0}(\omega)}G^{s<}(\vec{R},\vec{R};\omega)\right].
 \end{align}
-Using fluctuation-dissipation we write this as
+Using fluctuation-dissipation we can relate the lesser tip Green's function to the advanced propagator, allowing us to write
 \begin{equation}
-    \langle\hat{I}\rangle = -\frac{2ie}{\hbar}\sum_\vec{q}|T_\vec{q}|^2\int\frac{d\omega}{2\pi}\img{G^{t(-)}_{\vec{q},0}(\omega)}\left[2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}-G^{s<}(\vec{R},\vec{R};\omega)\right].
+    \langle\hat{I}\rangle = -\frac{2ie}{\hbar}\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}(\omega)}\left[2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}-G^{s<}(\vec{R},\vec{R};\omega)\right].
 \end{equation}
-As the interaction term in the Hamiltonian is local, the selfenergy of the system also entirely local. We find
+Due to the locality of the selfenergy Dyson's equation simplifies, so that 
 \begin{equation}
-    
+    G^{s(\pm)}(\vec{x},\vec{x'};\omega) = G^{s(\pm)}_0(\vec{x},\vec{x'};\omega) + G^{s(\pm)}_0(\vec{x},\vec{R};\omega)\Sigma^{s(\pm)}(\omega)G^{s(\pm)}(\vec{R},\vec{x'};\omega).
 \end{equation}
+For $\vec{x} = \vec{R}$ this equation can be readily solved to yield
+\begin{equation}
+    G^{s(\pm)}(\vec{R},\vec{x'};\omega) = \frac{G^{s(\pm)}_0(\vec{R},\vec{x'};\omega)}{1-G^{s(\pm)}_0(\vec{R},\vec{R};\omega)\Sigma^{s(\pm)}(\omega)},
+\end{equation}
+which we can substitute in back into Dyson's equation to find
+\begin{tcolorbox}[colback=gray!20!white]
+\begin{equation}
+        G^{s(\pm)}(\vec{x},\vec{x'};\omega) = G^{s(\pm)}_0(\vec{x},\vec{x'};\omega) + \frac{G^{s(\pm)}_0(\vec{x},\vec{R};\omega)\Sigma^{s(\pm)}(\omega)G^{s(\pm)}_0(\vec{R},\vec{x'};\omega)}{1-G^{s(\pm)}_0(\vec{R},\vec{R};\omega)\Sigma^{s(\pm)}(\omega)}.
+\end{equation}
+\end{tcolorbox}
+Note that in position space $(G^{s(+)}(\vec{x},\vec{x'};\omega))^* = G^{s(+)}(\vec{x'},\vec{x};\omega)$, i.e. the position arguments swap position. The term relevant for the current is given by
+\begin{equation}
+    G^{s(\pm)}(\vec{R},\vec{\vec{R}};\omega) = \frac{G^{s(\pm)}_0(\vec{R},\vec{R};\omega)}{1-G^{s(\pm)}_0(\vec{R},\vec{R};\omega)\Sigma^{s(\pm)}(\omega)}.
+\end{equation}
+The free Green's function does satisfy translation invariance, so that $G^{s(\pm)}_0(\vec{x},\vec{x'};\omega) = G^{s(\pm)}_0(\vec{x}-\vec{x'};\omega)$ and hence
+\begin{equation}
+    G^{s(\pm)}(\vec{R},\vec{R};\omega) = \frac{G^{s(\pm)}_0(\vec{0};\omega)}{1-G^{s(\pm)}_0(\vec{0};\omega)\Sigma^{s(\pm)}(\omega)},
+\end{equation}
+which is independent of $\vec{R}$. 
+
+The lesser sample Green's function $G^{s<}(\vec{x},\vec{x'};\omega)$ is given by the Keldysh equation, whose  general statement is (keeping matrix multiplication implicit)
+\begin{equation}
+    G^< = (1+G^{(+)}\Sigma^{(+)})G^<_0(1+\Sigma^{(-)}G^{(-)}) + G^{(+)}\Sigma^<G^{(-)}.
+\end{equation}
+This follows from the Keldysh contour version of Dyson's equation analytically extended to the real time axis. The first term vanishes for systems with non-zero selfenergy, as can be readily found by introducing a factor $(G^{(-)}_0)^{-1}G^{(-)}_0$ after the free lesser propagator, i.e.
+\begin{align}
+    G^< &= (1+G^{(+)}\Sigma^{(+)})G^<_0(G^{(-)}_0)^{-1}G^{(-)}_0(1+\Sigma^{(-)}G^{(-)}) + G^{(+)}\Sigma^<G^{(-)},\nonumber\\
+    &= (1+G^{(+)}\Sigma^{(+)})G^<_0(G^{(-)}_0)^{-1}\underbrace{(G^{(-)}_0+G^{(-)}_0\Sigma^{(-)}G^{(-)})}_{=G^{(-)}} + G^{(+)}\Sigma^<G^{(-)},\nonumber\\
+    &=(1+G^{(+)}\Sigma^{(+)})G^<_0(G^{(-)}_0)^{-1}G^{(-)} + G^{(+)}\Sigma^<G^{(-)}.
+\end{align}
+Now so long as $G^{(-)}_0 \neq G^{(-)}$ (i.e. we have non-zero selfenergy) the product $G^<_0(G^{(-)}_0)^{-1}$ is zero, as $G^<_0$ is proportional to a delta peak at the eigenstate energy, and $(G^{(-)}_0)^{-1}$ is proportional to $(\hbar\omega - \xi_\vec{k})$, so that their product vanishes, i.e. $G^<_0(G^{(-)}_0)^{-1}\propto \delta(\hbar\omega-\xi_\vec{k})(\hbar\omega-  \xi_\vec{k}) = 0$ (distributionally). Hence Keldysh equation simplifies to
+\begin{equation}
+    G^< = G^{(+)}\Sigma^<G^{(-)}
+\end{equation}
+In our case we have an exact expression for the lesser selfenergy, which is also local. We find (where now matrix multiplication is once more explicit, but it's canceled by the delta peaks in the selfenergy)
+\begin{equation}
+    G^{s<}(\vec{x},\vec{x'};\omega) = G^{s(+)}(\vec{x},\vec{R};\omega)\frac{1}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2G^{t<}_{\vec{q},0}(\omega)G^{s(-)}(\vec{R},\vec{x'};\omega),
+\end{equation}
+and we note that using fluctuation dissipation we can relate the lesser selfenergy to the advanced selfenergy, so that
+\begin{tcolorbox}[colback=gray!20!white]
+\begin{equation}
+    G^{s<}(\vec{x},\vec{x'};\omega) = 2iN_{t,0}(\omega)G^{s(+)}(\vec{x},\vec{R};\omega)\img{\Sigma^{s(-)}(\omega)}G^{s(-)}(\vec{R},\vec{x'};\omega),
+\end{equation}
+\end{tcolorbox}
+The term relevant for the current is given by (we can the retarded and advanced propagator in to the imaginary value because their product is real when $\vec{x}=\vec{x'}=\vec{R}$)
+\begin{align}
+    G^{s<}(\vec{R},\vec{R};\omega) &= 2iN_{t,0}(\omega)\img{G^{s(+)}(\vec{R},\vec{R};\omega)\Sigma^{s(-)}(\omega)G^{s(-)}(\vec{R},\vec{R};\omega)},\nonumber\\
+    &= 2iN_{t,0}(\omega)\img{G^{s(+)}(\vec{R},\vec{R};\omega)[(G^{s(-)}_0(\vec{R},\vec{R};\omega))^{-1}G^{s(-)}(\vec{R},\vec{R};\omega)-1]},\nonumber\\
+    &=2iN_{t,0}(\omega)\left[|G^{s(+)}(\vec{R},\vec{R};\omega)|^2\img{(G^{s(-)}_0(\vec{R},\vec{R};\omega))^{-1}}-\img{G^{s(+)}(\vec{R},\vec{R};\omega)}\right],\nonumber\\
+    &=2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}.
+\end{align}
+Substituting this in the current equation we see that the terms exactly cancel, so that the current vanishes. That is to say, in the locally coupled continuum case, equilibration occurs, and hence the current vanishes. 
+

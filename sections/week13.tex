@@ -1,0 +1,50 @@
+\section{Week 13 - 7/12}
+\subsection{Two localized tips}
+For two localized tips the selfenergy is still diagonal in position space, but now contains two terms. For tips 1 and 2 at positions $\vec{R}_1$ and $\vec{R}_2$ coupled with $T_\vec{q}(\vec{x}) = T_\vec{q}\delta(\vec{x}-\vec{R}_1)$ and $M_\vec{q}(\vec{x})=M_\vec{q}\delta(\vec{x}-\vec{R}_2)$ respectively we have
+\begin{align}
+    \Sigma^{s(\pm)}(\vec{x},\vec{x'};\omega) &= \frac{1}{\hbar^2}\sum_\vec{q}T_\vec{q}(\vec{x})G^{t1(\pm)}_{\vec{q},0}(\omega)(T_\vec{q}(\vec{x'}))^*+\frac{1}{\hbar^2}\sum_\vec{q}M_\vec{q}(\vec{x})G^{t2(\pm)}_{\vec{q},0}(\omega)(M_\vec{q}(\vec{x'}))^*,\nonumber\\
+    &=\frac{1}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2G^{t1(\pm)}_\vec{q,0}\delta(\vec{x}-\vec{R}_1)\delta(\vec{x'}-\vec{R}_1) + \frac{1}{\hbar^2}\sum_\vec{q}|M_\vec{q}|^2G^{t2(\pm)}_\vec{q,0}\delta(\vec{x}-\vec{R}_2)\delta(\vec{x'}-\vec{R}_2),\nonumber\\
+    &\equiv\Sigma^{s(\pm)}_1(\omega)\delta(\vec{x}-\vec{R}_1)\delta(\vec{x'}-\vec{R}_1)+\Sigma^{s(\pm)}_2(\omega)\delta(\vec{x}-\vec{R}_2)\delta(\vec{x'}-\vec{R}_2),
+\end{align}
+where we've defined the two diagonal elements of the selfenergy due to the different tips, which are individually imaginary in the wide-band limit.
+
+The current is given by the same equation
+\begin{equation}
+    \langle \hat{I}\rangle = -\frac{2ie}{\hbar}\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}_{1}(\omega)}\left[2iN_{t1,0}(\omega)\img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)}-G^{s<}(\vec{R}_1,\vec{R}_1;\omega)\right],
+\end{equation}
+or equivalently for tip 2 (their absolute values should be equal by current conservation). 
+
+Due to the locality of the selfenergy Dyson's equation simplifies to
+\begin{align}
+    G^{s(\pm)}(\vec{x},\vec{x'};\omega) &= G^{s(\pm)}_0(\vec{x},\vec{x'};\omega) + G^{s(\pm)}_0(\vec{x},\vec{R}_1)\Sigma^{s(\pm)}_1(\omega)G^{s(\pm)}(\vec{R}_1,\vec{x'};\omega),\nonumber\\
+    &\quad+G^{s(\pm)}_0(\vec{x},\vec{R}_2)\Sigma^{s(\pm)}_2(\omega)G^{s(\pm)}(\vec{R}_2,\vec{x'};\omega).
+\end{align}
+Taking the imaginary value of the coincident $\vec{R}_1$ advanced Green's function we find \note{I have no idea how this works, possibly we need the real part of the selfenergy to vanish, i.e. wide-band limit. This is from Santi's work.}
+\begin{equation}
+    \img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)} = \img{\Sigma^{s(-)}_1(\omega)}|G(\vec{R}_1,\vec{R}_1;\omega)|^2+\img{\Sigma^{s(-)}_2(\omega)}|G(\vec{R}_1,\vec{R}_2;\omega)|^2,
+\end{equation}
+The lesser Green's function is given by the Keldysh equation as
+\begin{equation}
+    G^{s<}(\vec{x},\vec{x'};\omega) = G^{s(+)}(\vec{x},\vec{R}_1;\omega)\Sigma_1^{s<}(\omega)G^{s(-)}(\vec{R}_1,\vec{x'};\omega) + G^{s(+)}(\vec{x},\vec{R}_2;\omega)\Sigma_2^{s<}(\omega)G^{s(-)}(\vec{R}_2,\vec{x'};\omega),
+\end{equation}
+where the terms $\Sigma^{s<}_{1,2}(\omega)$ are the two diagonal elements of the lesser selfenergy, which are related to the advanced selfenergies by fluctuation-dissipation as $\Sigma^{s<}_{1,2}(\omega) = 2iN_{t1,2;0}(\omega)\img{\Sigma^{s(-)}_{1,2}(\omega)}$. At coincident $\vec{R}_1$ we get
+\begin{align}
+    G^{s<}(\vec{R}_1,\vec{R}_1;\omega) &= 2iN_{t1,0}(\omega)\img{\Sigma^{s(-)}_1(\omega)}|G^{s(+)}(\vec{R}_1,\vec{R}_1;\omega)|^2\nonumber\\
+    &\quad + 2iN_{t2,0}(\omega)\img{\Sigma_2^{s(-)}(\omega)}|G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2,
+\end{align}
+
+Substituting these results in the current equation we see that the terms proportional to the coincidental Green's function cancel. Defining the decay rates consistently with past definitions $\Gamma_{1,2}(\omega) = 2\img{\Sigma^{s(-)}_{1,2}(\omega)}$ we find 
+\begin{equation}
+    \langle\hat{I}\rangle = \frac{e}{\hbar}\int\frac{d\omega}{2\pi} \Gamma_1(\omega)\Gamma_2(\omega) |G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2\left[N_{t1,0}(\omega)-N_{t2,0}(\omega)\right].
+\end{equation}
+In the wide-band limit the selfenergy is imaginary, and only slowly varying over the relevant regime, allowing us to take it constant at the Fermi level. As for the for the total Green's function we can solve Dyson's equation, denoting the free Green's function $G^{s(+)}_{0;ij} = G^{s(+)}_0(\vec{R}_i,\vec{R}_j;\omega)$ we find (for brevity we don't denote energy dependence)
+\begin{equation}
+    G^{s(+)}(\vec{R}_1,\vec{R}_2) = \frac{G^{s(+)}_{0;12}}{(1-G^{s(+)}_{0;11}\Sigma^{s(+)}_1)(1-G^{s(+)}_{0;22}\Sigma^{s(+)}_2) - G^{s(+)}_{0;12}\Sigma^{s(+)}_2G^{s(+)}_{0;21}\Sigma^{s(+)}_1},
+\end{equation}
+where by translation symmetry of the free propagator $G^{s(+)}_{0;11} = G^{s(+)}_{0;22}$.
+
+
+
+
+
+
