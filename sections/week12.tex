@@ -29,7 +29,7 @@ We find for the current (which follows from solving the Heisenberg EOM for the s
 \end{align}
 Using fluctuation-dissipation we can relate the lesser tip Green's function to the advanced propagator, allowing us to write
 \begin{equation}
-    \langle\hat{I}\rangle = -\frac{2ie}{\hbar}\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}(\omega)}\left[2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}-G^{s<}(\vec{R},\vec{R};\omega)\right].
+    \langle\hat{I}\rangle = -2ie\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}(\omega)}\left[2iN_{t,0}(\omega)\img{G^{s(-)}(\vec{R},\vec{R};\omega)}-G^{s<}(\vec{R},\vec{R};\omega)\right].
 \end{equation}
 Due to the locality of the selfenergy Dyson's equation simplifies, so that 
 \begin{equation}
@@ -73,7 +73,7 @@ In our case we have an exact expression for the lesser selfenergy, which is also
 \begin{equation}
     G^{s<}(\vec{x},\vec{x'};\omega) = G^{s(+)}(\vec{x},\vec{R};\omega)\frac{1}{\hbar^2}\sum_\vec{q}|T_\vec{q}|^2G^{t<}_{\vec{q},0}(\omega)G^{s(-)}(\vec{R},\vec{x'};\omega),
 \end{equation}
-and we note that using fluctuation dissipation we can relate the lesser selfenergy to the advanced selfenergy, so that
+and we note that using fluctuation-dissipation we can relate the lesser selfenergy to the advanced selfenergy, so that
 \begin{tcolorbox}[colback=gray!20!white]
 \begin{equation}
     G^{s<}(\vec{x},\vec{x'};\omega) = 2iN_{t,0}(\omega)G^{s(+)}(\vec{x},\vec{R};\omega)\img{\Sigma^{s(-)}(\omega)}G^{s(-)}(\vec{R},\vec{x'};\omega),

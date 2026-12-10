@@ -10,18 +10,25 @@ where we've defined the two diagonal elements of the selfenergy due to the diffe
 
 The current is given by the same equation
 \begin{equation}
-    \langle \hat{I}\rangle = -\frac{2ie}{\hbar}\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}_{1}(\omega)}\left[2iN_{t1,0}(\omega)\img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)}-G^{s<}(\vec{R}_1,\vec{R}_1;\omega)\right],
+    \langle \hat{I}\rangle = -2ie\int\frac{d\omega}{2\pi}\img{\Sigma^{s(-)}_{1}(\omega)}\left[2iN_{t1,0}(\omega)\img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)}-G^{s<}(\vec{R}_1,\vec{R}_1;\omega)\right],
 \end{equation}
-or equivalently for tip 2 (their absolute values should be equal by current conservation). 
-
-Due to the locality of the selfenergy Dyson's equation simplifies to
-\begin{align}
-    G^{s(\pm)}(\vec{x},\vec{x'};\omega) &= G^{s(\pm)}_0(\vec{x},\vec{x'};\omega) + G^{s(\pm)}_0(\vec{x},\vec{R}_1)\Sigma^{s(\pm)}_1(\omega)G^{s(\pm)}(\vec{R}_1,\vec{x'};\omega),\nonumber\\
-    &\quad+G^{s(\pm)}_0(\vec{x},\vec{R}_2)\Sigma^{s(\pm)}_2(\omega)G^{s(\pm)}(\vec{R}_2,\vec{x'};\omega).
-\end{align}
-Taking the imaginary value of the coincident $\vec{R}_1$ advanced Green's function we find \note{I have no idea how this works, possibly we need the real part of the selfenergy to vanish, i.e. wide-band limit. This is from Santi's work.}
+or equivalently for tip 2 (their absolute values should be equal by current conservation). The derivation is the exact same for the single tip case, the only additional terms that show up are of the form $\langle \hat{\phi}^\dagger_{1;\vec{k},0} \hat{\phi}_{2;\vec{k},0} \rangle$, i.e. crossterms of the operators of the two tips. These are zero, as in lowest order the two tips are uncoupled. All the additional information about the second tip is contained within the selfenergy of the system, with which we calculate the total sample Green's functions. Before we proceed to fill in the explicit expression for the lesser Green's function we note that we can write this in terms of the local occupation numbers $N_{s}(\vec{R}_1,\vec{R}_1;\omega)$ as 
+\begin{tcolorbox}[colback=gray!20!white]
 \begin{equation}
-    \img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)} = \img{\Sigma^{s(-)}_1(\omega)}|G(\vec{R}_1,\vec{R}_1;\omega)|^2+\img{\Sigma^{s(-)}_2(\omega)}|G(\vec{R}_1,\vec{R}_2;\omega)|^2,
+    \langle \hat{I}\rangle = 2e\int\frac{d\omega}{2\pi}\Gamma_1(\omega)\img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)}\left[N_{t1,0}(\omega) - N_s(\vec{R}_1,\vec{R}_1;\omega)\right],
+\end{equation}
+\end{tcolorbox}
+\noindent where we've defined the decay rate consistently with past definitions as $\Gamma_{1}(\omega) = 2\img{\Sigma^{s(-)}_{1}(\omega)}$. 
+\subsubsection{Filling in Keldysh equation}
+To express the imaginary part of the advanced Green's function explicitly we note that schematically (matrix multiplication is implicit)
+\begin{align}
+    G^{s(-)} - G^{s(+)} &= G^{s<}-G^{s>},\nonumber\\
+    &=G^{s(+)} (\Sigma^{s<}-\Sigma^{s>})G^{s(-)}\\
+    &=G^{s(+)} (\Sigma^{s(-)}-\Sigma^{s(+)})G^{s(-)}
+\end{align}
+At coincident $\vec{R}_1$ this equation simplifies due to the locality of the selfenergies, and noting $\img{z} = (z-z^*)/(2i)$ we get
+\begin{equation}
+    \img{G^{s(-)}(\vec{R}_1,\vec{R}_1;\omega)} = \img{\Sigma^{s(-)}_1(\omega)}|G^{s(+)}(\vec{R}_1,\vec{R}_1;\omega)|^2+\img{\Sigma^{s(-)}_2(\omega)}|G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2,
 \end{equation}
 The lesser Green's function is given by the Keldysh equation as
 \begin{equation}
@@ -33,18 +40,66 @@ where the terms $\Sigma^{s<}_{1,2}(\omega)$ are the two diagonal elements of the
     &\quad + 2iN_{t2,0}(\omega)\img{\Sigma_2^{s(-)}(\omega)}|G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2,
 \end{align}
 
-Substituting these results in the current equation we see that the terms proportional to the coincidental Green's function cancel. Defining the decay rates consistently with past definitions $\Gamma_{1,2}(\omega) = 2\img{\Sigma^{s(-)}_{1,2}(\omega)}$ we find 
+Substituting these results in the current equation we see that the terms proportional to the coincidental Green's function cancel. We find 
+\begin{tcolorbox}[colback=gray!20!white]
 \begin{equation}
-    \langle\hat{I}\rangle = \frac{e}{\hbar}\int\frac{d\omega}{2\pi} \Gamma_1(\omega)\Gamma_2(\omega) |G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2\left[N_{t1,0}(\omega)-N_{t2,0}(\omega)\right].
+    \langle\hat{I}\rangle = e\int\frac{d\omega}{2\pi} \Gamma_1(\omega)\Gamma_2(\omega) |G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega)|^2\left[N_{t1,0}(\omega)-N_{t2,0}(\omega)\right].
 \end{equation}
-In the wide-band limit the selfenergy is imaginary, and only slowly varying over the relevant regime, allowing us to take it constant at the Fermi level. As for the for the total Green's function we can solve Dyson's equation, denoting the free Green's function $G^{s(+)}_{0;ij} = G^{s(+)}_0(\vec{R}_i,\vec{R}_j;\omega)$ we find (for brevity we don't denote energy dependence)
+\end{tcolorbox}
+
+In the lowest-order approximation for two directly coupled reservoirs we found a similar expression, except we could neglect energy dependence for everything but the Fermi distributions, so that we could analytically calculate the integral. In this case, in the wide-band limit we can take $\Gamma_{1,2}(\omega)$ constant as per usual, however, the reasoning behind taking the Green's function constant is unclear. We can solve Dyson's equation, denoting the free Green's function $G^{s(+)}_{0;ij} = G^{s(+)}_0(\vec{R}_i,\vec{R}_j;\omega)$ we find (for brevity we surpress energy dependence)
 \begin{equation}
-    G^{s(+)}(\vec{R}_1,\vec{R}_2) = \frac{G^{s(+)}_{0;12}}{(1-G^{s(+)}_{0;11}\Sigma^{s(+)}_1)(1-G^{s(+)}_{0;22}\Sigma^{s(+)}_2) - G^{s(+)}_{0;12}\Sigma^{s(+)}_2G^{s(+)}_{0;21}\Sigma^{s(+)}_1},
+    G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega) = \frac{G^{s(+)}_{0;12}}{(1-G^{s(+)}_{0;11}\Sigma^{s(+)}_1)(1-G^{s(+)}_{0;22}\Sigma^{s(+)}_2) - G^{s(+)}_{0;12}\Sigma^{s(+)}_2G^{s(+)}_{0;21}\Sigma^{s(+)}_1},
 \end{equation}
-where by translation symmetry of the free propagator $G^{s(+)}_{0;11} = G^{s(+)}_{0;22}$.
+where by translation symmetry of the free propagator $G^{s(+)}_{0;11} = G^{s(+)}_{0;22}$. 
 
 
-
-
-
-
+\subsection{Two tip noise calculation}
+As the current operator doesn't change, neither does the noise. We find after Fourier transforming the symmetrized autocorrelation function that ($\hat{\phi}$ creates electrons in tip 1)
+\begin{align}
+    S_{I}(\omega) = \frac{e^2}{\hbar^2}\sum_{\vec{k},\vec{q}}\sum_{m=\pm1} \int \frac{d\omega'}{2\pi} &\biggl[ T_\vec{k}T^*_\vec{q}\langle\hat{\psi}^\dagger(\vec{R}_1;\omega')\hat{\psi}(\vec{R}_1;\omega')\rangle\langle\hat{\phi}_\vec{k}(\omega'+m\omega)\hat{\phi}^\dagger_\vec{q}(\omega'+m\omega)\rangle\nonumber\\
+    &+ T^*_\vec{k}T_\vec{q}\langle\hat{\phi}^\dagger_\vec{k}(\omega')\hat{\phi}_\vec{q}(\omega')\rangle\langle\hat{\psi}(\vec{R}_1;\omega'+m\omega)\hat{\psi}^\dagger(\vec{R}_1;\omega'+m\omega)\rangle\nonumber\\
+    &- T_\vec{k}T_\vec{q}\langle\hat{\psi}^\dagger(\vec{R}_1;\omega')\hat{\phi}_\vec{q}(\omega')\rangle\langle\hat{\phi}_\vec{k}(\omega'+m\omega)\hat{\psi}^\dagger(\vec{R}_1;\omega'+m\omega)\rangle\nonumber\\
+    &- T^*_\vec{k}T^*_\vec{q}\langle\hat{\phi}^\dagger_\vec{k}(\omega')\hat{\psi}(\vec{R}_1;\omega')\rangle\langle\hat{\psi}(\vec{R}_1;\omega'+m\omega)\hat{\phi}^\dagger_\vec{q}(\omega'+m\omega)\rangle
+    \biggr].
+\end{align}
+We can write the expression in terms of Green's functions. Once more, the crossterm expectation values like $\langle \hat{\phi}^\dagger\hat{\psi}\rangle$ give the same result as in the single tip case, so that (once more denoting the positions with subscripts for brevity, i.e. $G^{s(\pm)}_{11}(\omega) = G^{s(\pm)}(\vec{R}_1,\vec{R}_1;\omega)$)
+\begin{align}
+    S_I(\omega) = e^2\sum_{\vec{k},\vec{q}}\sum_{m=\pm1}\int\frac{d\omega'}{2\pi} \biggl[\frac{T_\vec{k}T^*_\vec{q}}{\hbar^2}G^{s<}_{11}(\omega')G^{t1>}_\vec{kq}(\omega'+m\omega)+ \frac{T^*_\vec{k}T_\vec{q}}{\hbar^2}G^{t1<}_\vec{kq}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    +2\frac{|T_\vec{k}|^2}{\hbar^2}\frac{|T_\vec{q}|^2}{\hbar^2}\biggl(\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}G^{t1<}_{\vec{k},0}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
+    +\rea{G^{s(-)}_{11}(\omega')G^{t1(+)}_{\vec{k},0}(\omega'+m\omega)}G^{t1<}_{\vec{q},0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    \rea{G^{t1(+)}_{\vec{k},0}(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
+    +\rea{G^{t1(+)}_{\vec{k},0}(\omega')G^{t1(+)}_{\vec{q},0}(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr)\biggr]
+\end{align}
+The selfenergies of the tips are negligible, as they doesn't survive the thermodynamic limit in which the tip volume is taken larger than the sample volume. Hence $G^{t1>}_{\vec{kq}}(\omega) = G^{t1>}_{\vec{k},0}\delta_\vec{kq}$. We can write the sums over tip Green's functions as selfenergies, so that
+\begin{align}
+    S_I(\omega) = e^2\sum_{m=\pm1}\int\frac{d\omega'}{2\pi} \biggl[G^{s<}_{11}(\omega')\Sigma^{s>}_1(\omega'+m\omega)+ \Sigma^{s<}_1(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    +2\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}\Sigma^{s<}_1(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
+    +2\rea{G^{s(-)}_{11}(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}\Sigma^{s<}_1(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    +2\rea{\Sigma^{s(+)}_1(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
+    +2\rea{\Sigma^{s(+)}_1(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr]
+\end{align}
+We can relate the lesser and greater selfenergies to the advanced selfenergy through fluctuation-dissipation theorem. Moreover, when we apply the wide-band limit the selfenergy is imaginary and approximately constant at the Fermi level, so that we can rewrite the selfenergies in terms of the first tip tunneling rate $\Gamma_1 \equiv \Gamma_1(\omega_F) = 2\img{\Sigma^{s(-)}(\omega_F)}$ as
+\begin{gather}
+    \Sigma^{s(\pm)}_1(\omega) = \mp\frac{i\Gamma_1}{2},\\
+    \Sigma^{s<}_1(\omega) = i\Gamma_1N_{t1,0}(\omega),\\
+    \Sigma^{s>}_1(\omega) = -i\Gamma_1(1-N_{t1,0}(\omega)).
+\end{gather}
+Applying this to the current we find
+\begin{align}
+    S_I(\omega) = e^2 \Gamma_1\sum_{m=\pm1}\int\frac{d\omega'}{2\pi}\biggl[-i(1-N_{t1,0}(\omega'+m\omega))G^{s<}_{11}(\omega')+iN_{t1,0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    +2\Gamma_1\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}N_{t1,0}(\omega')(1-N_{t1,0}(\omega'+m\omega))\nonumber\\
+    +i\Gamma_1\img{G^{s(-)}_{11}(\omega')}N_{t1,0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    -i\Gamma_1\img{G^{s(-)}_{11}(\omega'+m\omega)}(1-N_{t1,0}(\omega'+m\omega))G^{s<}_{11}(\omega')\nonumber\\
+    -\frac{\Gamma_1}{2}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr].
+\end{align}
+Then from Dyson's equation we know that 
+\begin{gather}
+    \img{G^{s(-)}_{11}(\omega)} = \frac{\Gamma_1}{2}|G^{s(+)}_{11}(\omega)|^2 + \frac{\Gamma_2}{2}|G^{s(+)}_{12}(\omega)|^2,
+\end{gather}
+and Keldysh equation for the lesser and greater Green's function gives respectively
+\begin{gather}
+    G^{s<}_{11}(\omega) = iN_{t1,0}(\omega)\Gamma_1|G^{s(+)}_{11}(\omega)|^2 + iN_{t2,0}(\omega)\Gamma_2|G^{s(+)}_{12}(\omega)|^2,\\
+    G^{s>}_{11}(\omega) = -i(1-N_{t1,0}(\omega))\Gamma_1|G^{s(+)}_{11}(\omega)|^2 - i(1-N_{t2,0}(\omega))\Gamma_2|G^{s(+)}_{12}(\omega)|^2.
+\end{gather}
+Substituting this in the current we find
