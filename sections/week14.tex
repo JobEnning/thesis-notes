@@ -1,0 +1,45 @@
+\section{Week 14 - 14/12}
+\subsection{Explicit evaluation of the Green's function}
+The behavior of both the current and the noise depend on the Green's function between the tips, which is given by
+\begin{equation}
+    G^{s(+)}(\vec{R}_1,\vec{R}_2;\omega) = \frac{G^{s(+)}_{0;12}}{(1-G^{s(+)}_{0;11}\Sigma^{s(+)}_1)(1-G^{s(+)}_{0;22}\Sigma^{s(+)}_2) - G^{s(+)}_{0;12}\Sigma^{s(+)}_2G^{s(+)}_{0;21}\Sigma^{s(+)}_1},
+\end{equation}
+as shown prior. The selfenergies are both entirely imaginary and frequency independent in the wide-band limit, so that $\Sigma_{1,2}^{s(+)}(\omega) = -i\Gamma_{1,2}/2$. As for the free Green's function, which due to translation invariance is only a function of the relative separation $\vec{x}-\vec{x'}$, we have
+\begin{equation}
+    G^{s(+)}_0(\vec{x},\vec{x'};\omega) = \frac{1}{V}\sum_\vec{k}e^{-i\vec{k}\cdot(\vec{x}-\vec{x'})}\frac{\hbar}{\hbar\omega - \xi^s_\vec{k}+i\eta},
+\end{equation}
+where $V$ is the sample volume, and $\xi^s_\vec{k} = \hbar^2k^2/(2m) - \mu$ the sample dispersion. Going to the continuum limit we get a momentum integral (for dimension $d$)
+\begin{equation}
+    G^{s(+)}_0(\vec{x}-\vec{x'};\omega) = \int\frac{d\vec{k}}{(2\pi)^d} e^{-i\vec{k}\cdot(\vec{x}-\vec{x'})}\frac{\hbar}{\hbar\omega- \frac{\hbar^2k^2}{2m}+\mu+i\eta}.
+\end{equation}
+In $d=2$ we go to polar coordinates
+\begin{align}
+    G^{s(+)}_0(\vec{x}-\vec{x'};\omega)&=\frac{1}{(2\pi)^2}\int_0^\infty k\, dk \int_0^{2\pi} d\theta \frac{\hbar e^{-ik|\vec{x}-\vec{x'}| \cos(\theta)}}{\hbar\omega - \frac{\hbar^2k^2}{2m}+\mu+i\eta},\nonumber\\
+    &=\frac{\hbar}{(2\pi)^2}\int_0^\infty \frac{k\, dk}{\hbar\omega - \frac{\hbar^2k^2}{2m}+\mu+i\eta}\underbrace{\left(\int_0^{2\pi}d\theta \,e^{-ik|\vec{x}-\vec{x'}| \cos(\theta)}\right)}_{=2\pi J_0(k|\vec{x}-\vec{x'}|)},
+\end{align}
+The angular integral gives the zeroth Bessel function of the first kind $J_0(x)$ according to the Hansen-Bessel formula, i.e. 
+\begin{equation}
+    G^{s(+)}_0(\vec{x}-\vec{x'};\omega)=\frac{\hbar}{2\pi}\int_0^\infty dk\frac{k J_0(k|\vec{x}-\vec{x'}|)}{\hbar\omega - \frac{\hbar^2k^2}{2m}+\mu+i\eta},
+\end{equation}
+and according to Mathematica this integral gives
+\begin{equation}
+    G^{s(+)}_0(\vec{x}-\vec{x'};\omega)=-\frac{m}{\pi\hbar}K_0\left(i|\vec{x}-\vec{x'}| \sqrt{2m(\hbar\omega+\mu)}/\hbar\right),
+\end{equation}
+where $K_0(x)$ is the zeroth modified Bessel function of the second kind. This function diverges at zero separation, which occurs due to the failure of the continuum limit. The small argument behavior of the modified Bessel function of the second kind shows that the divergence is logarithmic in nature
+\begin{equation}
+G^{s(+)}_0(\vec{x}-\vec{x'};\omega)= \frac{m}{\pi\hbar}\ln\left(i|\vec{x}-\vec{x'}|\sqrt{2m(\hbar\omega+\mu)}/(2\hbar)\right)+\frac{m \gamma}{\pi\hbar} + O\left((|\vec{x}-\vec{x'}|\sqrt{2m(\hbar\omega+\mu)}/(\hbar))\right)^2,
+\end{equation}
+where $\gamma$ is the Euler-Mascheroni constant.  
+
+At finite separation much larger than the lattice spacing the continuum limit holds, and the above expression is finite. We see from the argument of the Bessel function that the frequency dependence is surpressed by the chemical potential, which is large relative to the other energy scales of the system. Concretely, taking the derivative of the Green's function with respect to energy we find (denoting $|\vec{x}-\vec{x'}|=r$)
+\begin{align}
+    \frac{d}{d(\hbar\omega)}G^{s(+)}_0(r;\omega) &= \frac{imr}{2\pi\hbar^2}\sqrt{\frac{2m}{\hbar\omega+\mu}}K_1\left(ir\sqrt{2m(\hbar\omega+\mu)}/\hbar\right),\nonumber\\
+    &= \frac{i m rk_F}{2\pi\hbar \mu}K_1\left(irk_F\right) + O\left(\frac{\hbar\omega}{\mu}\right),
+\end{align}
+where $k_F = \sqrt{2m\mu}/\hbar$ is the Fermi wavenumber. 
+
+This quantity multiplied by the voltage should be small compared to the value of the Green's function itself in order for the assumption of constancy to be acceptable. We find
+\begin{equation}
+    \bigg\lvert\frac{\frac{dG^{s(+)}_0(r;\omega)}{d(\hbar\omega)}\big\rvert_{\hbar\omega = 0}\cdot eV}{G^{s(+)}_0(r;0)}\bigg\rvert = \frac{1}{2} \frac{eV}{\mu} \cdot rk_F \bigg\lvert\frac{K_1(i r k_F)}{K_0(i r k_F)}\bigg\rvert
+\end{equation}
+

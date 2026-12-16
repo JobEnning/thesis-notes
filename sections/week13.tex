@@ -66,18 +66,18 @@ As the current operator doesn't change, neither does the noise. We find after Fo
 We can write the expression in terms of Green's functions. Once more, the crossterm expectation values like $\langle \hat{\phi}^\dagger\hat{\psi}\rangle$ give the same result as in the single tip case, so that (once more denoting the positions with subscripts for brevity, i.e. $G^{s(\pm)}_{11}(\omega) = G^{s(\pm)}(\vec{R}_1,\vec{R}_1;\omega)$)
 \begin{align}
     S_I(\omega) = e^2\sum_{\vec{k},\vec{q}}\sum_{m=\pm1}\int\frac{d\omega'}{2\pi} \biggl[\frac{T_\vec{k}T^*_\vec{q}}{\hbar^2}G^{s<}_{11}(\omega')G^{t1>}_\vec{kq}(\omega'+m\omega)+ \frac{T^*_\vec{k}T_\vec{q}}{\hbar^2}G^{t1<}_\vec{kq}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    +2\frac{|T_\vec{k}|^2}{\hbar^2}\frac{|T_\vec{q}|^2}{\hbar^2}\biggl(\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}G^{t1<}_{\vec{k},0}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
+    -2\frac{|T_\vec{k}|^2}{\hbar^2}\frac{|T_\vec{q}|^2}{\hbar^2}\biggl(\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}G^{t1<}_{\vec{k},0}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
     +\rea{G^{s(-)}_{11}(\omega')G^{t1(+)}_{\vec{k},0}(\omega'+m\omega)}G^{t1<}_{\vec{q},0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    \rea{G^{t1(+)}_{\vec{k},0}(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
+    +\rea{G^{t1(+)}_{\vec{k},0}(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{t1>}_{\vec{q},0}(\omega'+m\omega)\nonumber\\
     +\rea{G^{t1(+)}_{\vec{k},0}(\omega')G^{t1(+)}_{\vec{q},0}(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr)\biggr]
 \end{align}
 The selfenergies of the tips are negligible, as they doesn't survive the thermodynamic limit in which the tip volume is taken larger than the sample volume. Hence $G^{t1>}_{\vec{kq}}(\omega) = G^{t1>}_{\vec{k},0}\delta_\vec{kq}$. We can write the sums over tip Green's functions as selfenergies, so that
 \begin{align}
     S_I(\omega) = e^2\sum_{m=\pm1}\int\frac{d\omega'}{2\pi} \biggl[G^{s<}_{11}(\omega')\Sigma^{s>}_1(\omega'+m\omega)+ \Sigma^{s<}_1(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    +2\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}\Sigma^{s<}_1(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
-    +2\rea{G^{s(-)}_{11}(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}\Sigma^{s<}_1(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    +2\rea{\Sigma^{s(+)}_1(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
-    +2\rea{\Sigma^{s(+)}_1(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr]
+    -2\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}\Sigma^{s<}_1(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
+    -2\rea{G^{s(-)}_{11}(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}\Sigma^{s<}_1(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    -2\rea{\Sigma^{s(+)}_1(\omega')G^{s(-)}_{11}(\omega'+m\omega)}G^{s<}_{11}(\omega')\Sigma^{s>}_1(\omega'+m\omega)\nonumber\\
+    -2\rea{\Sigma^{s(+)}_1(\omega')\Sigma^{s(+)}_1(\omega'+m\omega)}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr]
 \end{align}
 We can relate the lesser and greater selfenergies to the advanced selfenergy through fluctuation-dissipation theorem. Moreover, when we apply the wide-band limit the selfenergy is imaginary and approximately constant at the Fermi level, so that we can rewrite the selfenergies in terms of the first tip tunneling rate $\Gamma_1 \equiv \Gamma_1(\omega_F) = 2\img{\Sigma^{s(-)}(\omega_F)}$ as
 \begin{gather}
@@ -88,12 +88,12 @@ We can relate the lesser and greater selfenergies to the advanced selfenergy thr
 Applying this to the current we find
 \begin{align}
     S_I(\omega) = e^2 \Gamma_1\sum_{m=\pm1}\int\frac{d\omega'}{2\pi}\biggl[-i(1-N_{t1,0}(\omega'+m\omega))G^{s<}_{11}(\omega')+iN_{t1,0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    +2\Gamma_1\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}N_{t1,0}(\omega')(1-N_{t1,0}(\omega'+m\omega))\nonumber\\
-    +i\Gamma_1\img{G^{s(-)}_{11}(\omega')}N_{t1,0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
-    -i\Gamma_1\img{G^{s(-)}_{11}(\omega'+m\omega)}(1-N_{t1,0}(\omega'+m\omega))G^{s<}_{11}(\omega')\nonumber\\
-    -\frac{\Gamma_1}{2}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr].
+    -2\Gamma_1\rea{G^{s(+)}_{11}(\omega')G^{s(+)}_{11}(\omega'+m\omega)}N_{t1,0}(\omega')(1-N_{t1,0}(\omega'+m\omega))\nonumber\\
+    -i\Gamma_1\img{G^{s(-)}_{11}(\omega')}N_{t1,0}(\omega')G^{s>}_{11}(\omega'+m\omega)\nonumber\\
+    +i\Gamma_1\img{G^{s(-)}_{11}(\omega'+m\omega)}(1-N_{t1,0}(\omega'+m\omega))G^{s<}_{11}(\omega')\nonumber\\
+    +\frac{\Gamma_1}{2}G^{s<}_{11}(\omega')G^{s>}_{11}(\omega'+m\omega)\biggr].
 \end{align}
-Then from Dyson's equation we know that 
+Then from Dyson's equation we know that
 \begin{gather}
     \img{G^{s(-)}_{11}(\omega)} = \frac{\Gamma_1}{2}|G^{s(+)}_{11}(\omega)|^2 + \frac{\Gamma_2}{2}|G^{s(+)}_{12}(\omega)|^2,
 \end{gather}
@@ -102,4 +102,18 @@ and Keldysh equation for the lesser and greater Green's function gives respectiv
     G^{s<}_{11}(\omega) = iN_{t1,0}(\omega)\Gamma_1|G^{s(+)}_{11}(\omega)|^2 + iN_{t2,0}(\omega)\Gamma_2|G^{s(+)}_{12}(\omega)|^2,\\
     G^{s>}_{11}(\omega) = -i(1-N_{t1,0}(\omega))\Gamma_1|G^{s(+)}_{11}(\omega)|^2 - i(1-N_{t2,0}(\omega))\Gamma_2|G^{s(+)}_{12}(\omega)|^2.
 \end{gather}
-Substituting this in the current we find
+Substituting this in the current we find 
+\begin{align}
+    e^2\sum_{m=\pm1}\int\frac{d\omega}{2\pi}\biggl[A(\omega',\omega)N_{t1,0}(\omega')(1-N_{t1,0}(\omega'+m\omega)) \nonumber\\
+    B(\omega',\omega)N_{t1,0}(\omega')(1-N_{t2,0}(\omega'+m\omega))\nonumber\\
+    C(\omega',\omega)N_{t2,0}(\omega')(1-N_{t1,0}(\omega'+m\omega))\nonumber\\
+    D(\omega',\omega)N_{t2,0}(\omega')(1-N_{t2,0}(\omega'+m\omega))\biggr],
+\end{align}
+with
+\begin{gather}
+    A(\omega',\omega) 
+\end{gather}
+
+
+
+
